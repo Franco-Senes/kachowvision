@@ -1,33 +1,39 @@
-# KachowVision 
-Bolivian license plate scanner works usinng opencv and ocr.
+# KachowVision
+> license plate scanner for bolivian license plate
 
+![kachowvision cover](https://user-cdn.hackclub-assets.com/01a0fcb0-a924-775d-9704-682bb4e0d222/Captura_de_pantalla_2026-10-02_a_las_8.55.32_a._m..png)
 
-## Features
+## how it was made
+This project was made using [python](https://www.python.org/) and (opencv)[https://opencv.org/]
 
-- **License Number Detection**: Extracts the license plate automaticaly and in less than 1 second it recognizes the plaque.
-- **Vehicle Type Classification**: 
-Identifies the vehicle type using the license plate color.
-  - **Electric**: blue background
-  - **Flex-Fuel**: green background 
-  - **Combustion**: white background 
-- **Department Origin Detection**: 
-Detects the cars department using the letter on the top right side.
+## how to install the project 
+### install
+```
+pip install kachowvision==0.1.0
+```
+### verify the instalation 
+```
+python -m pip show kachowvision
+```
+it should give you back some info about the package if it does you are ok.
 
-## Installation
+## how to use it
+theres 2 ways to use it the first one is:
+1. use it in python 
+```
+from kachowvision import analyze_plate
 
-```bash
-pip install -r requirements.txt
+result = analyze_plate("image.jpg")
+print(result)
 ```
 
-## Usage
-
-# Terminal
-```bash
-python3 Kachow.py testingimages/Placa-Normal.jpg
+2. use it in the terminal
+```
+kachowvision image.jpg
 ```
 
-Output:
-```json
+as an output it should give you something like this:
+```
 {
   "license_number": "5463GBG",
   "vehicle_type": "combustion",
@@ -38,24 +44,4 @@ Output:
 }
 ```
 
-The `license_number` field shows the image license plate number.
-The `vehicle_type` field shows the vehicle type(electric,flex,combustion)
-The `is_electric` field shows if the vehicle is electric.
-The `department_letter` field shows the department letter on the top right of the screen
-The `department_name` field shows the department name using the department name
-The `analysis_time_seconds` field shows how long the image analysis took
-
-### Python
-
-```python
-from Kachow import analyze_plate
-
-result = analyze_plate("testingimages/Placa-azul.jpg")
-print(result)
-```
-
-## Testing
-
-```bash
-python3 testing.py
-```
+made by [senes.dev](senes.dev)
